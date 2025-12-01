@@ -1,0 +1,59 @@
+services:
+  comfyui:
+    # Build a custom image based on cu128-slim with bitsandbytes installed
+    image: comfyui-cu128-enhanced
+    build:
+      context: .
+      dockerfile: Dockerfile.enhanced
+    container_name: comfyui
+    
+    # GPU configuration for NVIDIA
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    
+    # Port mapping - ComfyUI web interface
+    ports:
+      - "8188:8188"
+    
+    # Volume mounts for persistent data
+    volumes:
+      # Persist ComfyUI's internal data (configs, custom nodes, etc.)
+      - ./storage:/root
+      
+      # Persist models (checkpoints, LoRAs, VAEs, VibeVoice, etc.)
+      - ./storage-models/models:/root/ComfyUI/models
+      
+      # Persist HuggingFace cache (for models downloaded via HF)
+      - ./storage-models/hf-hub:/root/.cache/huggingface/hub
+      
+      # Persist PyTorch Hub cache
+      - ./storage-models/torch-hub:/root/.cache/torch/hub
+      
+      # Persist user input files (e.g., images you upload to ComfyUI)
+      - ./storage-user/input:/root/ComfyUI/input
+      
+      # Persist generated output images
+      - ./storage-user/output:/root/ComfyUI/output
+      
+      # Persist user workflows (saved .json files)
+      - ./storage-user/workflows:/root/ComfyUI/user/default/workflows
+    
+    # Environment variables
+    environment:
+      # Ensure all GPUs are visible inside the container
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      
+      # Optional: Add CLI arguments for ComfyUI
+      # Examples: --listen 0.0.0.0 --disable-xformers  
+      # To disable ram optimization if you have plenty of VRAM: --highvram  
+      # To use the cpu instead of gpu with more RAM: --cpu
+      - CLI_ARGS=
+    
+    # Restart policy - restart unless explicitly stopped
+    restart: unless-stopped

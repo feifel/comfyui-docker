@@ -1,0 +1,4 @@
+FROM yanwk/comfyui-boot:cu128-slim
+
+# Install or upgrade bitsandbytes for VibeVoice 8-bit models
+RUN pip install -U bitsandbytes
