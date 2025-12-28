@@ -139,20 +139,20 @@ From now on, whenever you want to use ComfyUI:
 1. Open a terminal.
 2. `cd ~/comfyui-docker`
 3. Start (if not already running):
-
    ```bash
    docker compose up -d
    ```
-
 4. Open `http://localhost:8188` in your browser.
+5. If you need an interactive shell in the container:
+    ```
+    docker compose exec comfyui bash
+    ```
+6. When you’re done:
+    ```bash
+    docker compose down
+    ```
 
-When you’re done:
-
-```bash
-docker compose down
-```
-
-This stops and removes the container but **keeps all your data** in the `storage` / `storage-models` / `storage-user` directories.
+This stops and removes the container but **keeps all your data** in the `data` directory.
 
 ---
 
@@ -175,13 +175,13 @@ Your models, outputs, and workflows remain because they’re on the host via vol
 The compose file mounts:
 
 ```yaml
-- ./storage-models/models:/root/ComfyUI/models
+- ./data/ComfyUI/models:/root/ComfyUI/models
 ```
 
 So on **your host**, you put models into:
 
 ```bash
-~/comfyui-docker/storage-models/models
+~/comfyui-docker/data/ComfyUI/models
 ```
 
 Inside that folder you can mirror the usual ComfyUI structure, for example:
@@ -219,7 +219,8 @@ Anything you drop there appears in `/root/ComfyUI/models` inside the container.
   cd ~/comfyui-docker && docker compose down
   ```
 
-### 11. Using ComfyUI
+## 3. Using ComfyUI
+### Image Creation
 - Introduction video: https://youtu.be/g74Cq9Ip2ik?si=J_fsOnVY82ZtJdxv&t=223
 - Find models: https://civitai.com
 - Model rankings: https://imgsys.org/
@@ -228,10 +229,11 @@ Anything you drop there appears in `/root/ComfyUI/models` inside the container.
   - Manager -> Install Missing Custom Nodes
   - Download the checkpoint (*.safetensor) to the folder storage-models/models/checkpoints/:
     https://civitai.com/api/download/models/895084?type=Model&format=SafeTensor&size=pruned&fp=fp16
-- For Voice Cloning I started with: https://www.youtube.com/watch?v=cizQ70wYZyw
-  - The instructions are also here: https://github.com/Enemyx-net/VibeVoice-ComfyUI
-  - For my RTX4070TI with 16GB VRAM I choose: https://huggingface.co/FabioSarracino/VibeVoice-Large-Q8
-  - To install it I had to install git lfs: sudo apt install git-lfs
-  - And then: git clone https://huggingface.co/FabioSarracino/VibeVoice-Large-Q8 ~/Projects/comfyui-docker/storage/ComfyUI/models/vibevoice
-  - to generate audio for the kani-tts training, use the segements.txt or 5segments.txt for testing with the female-de-01.wav file
-  - The audio generated with TTS should have more than 500ms silence between the segments, so that we can process it with the kani-tts-training-docker
+### VibeVoice
+For Voice Cloning I started with: https://www.youtube.com/watch?v=cizQ70wYZyw
+- The instructions are also here: https://github.com/Enemyx-net/VibeVoice-ComfyUI
+- For my RTX4070TI with 16GB VRAM I choose: https://huggingface.co/FabioSarracino/VibeVoice-Large-Q8
+- To install it I had to install git lfs: sudo apt install git-lfs
+- And then: git clone https://huggingface.co/FabioSarracino/VibeVoice-Large-Q8 ~/Projects/comfyui-docker/storage/ComfyUI/models/vibevoice
+- to generate audio for the kani-tts training, use the segements.txt or 5segments.txt for testing with the female-de-01.wav file
+- The audio generated with TTS should have more than 500ms silence between the segments, so that we can process it with the kani-tts-training-docker

@@ -23,25 +23,28 @@ services:
     # Volume mounts for persistent data
     volumes:
       # Persist ComfyUI's internal data (configs, custom nodes, etc.)
-      - ./storage:/root
-      
+      # - ./data:/root
+
       # Persist models (checkpoints, LoRAs, VAEs, VibeVoice, etc.)
-      - ./storage-models/models:/root/ComfyUI/models
+      - ./data/ComfyUI/models:/root/ComfyUI/models
       
       # Persist HuggingFace cache (for models downloaded via HF)
-      - ./storage-models/hf-hub:/root/.cache/huggingface/hub
+      - ./data/hf-hub:/root/.cache/huggingface/hub
       
       # Persist PyTorch Hub cache
-      - ./storage-models/torch-hub:/root/.cache/torch/hub
+      - ./data/torch-hub:/root/.cache/torch/hub
       
       # Persist user input files (e.g., images you upload to ComfyUI)
-      - ./storage-user/input:/root/ComfyUI/input
+      - ./data/ComfyUI/input:/root/ComfyUI/input
       
       # Persist generated output images
-      - ./storage-user/output:/root/ComfyUI/output
+      - ./data/ComfyUI/output:/root/ComfyUI/output
       
+      # Persist user custom_nodes
+      - ./data/ComfyUI/custom_nodes:/root/ComfyUI/custom_nodes
+    
       # Persist user workflows (saved .json files)
-      - ./storage-user/workflows:/root/ComfyUI/user/default/workflows
+      - ./data/ComfyUI/user/workflows:/root/ComfyUI/user/default/workflows
     
     # Environment variables
     environment:
